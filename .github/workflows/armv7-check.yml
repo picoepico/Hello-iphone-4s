@@ -1,0 +1,40 @@
+
+name: Check iPhone 4S Build Support
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: macos-15
+    steps:
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Show iOS SDK
+        run: xcodebuild -showsdks
+
+      - name: Test ARMv7 compilation
+        run: |
+          SDK=$(xcrun --sdk iphoneos --show-sdk-path)
+
+          cat > probe.m <<'EOF'
+          #import <UIKit/UIKit.h>
+          int main(int argc, char *argv[]) {
+              @autoreleasepool {
+                  return UIApplicationMain(argc, argv, nil, nil);
+              }
+          }
+          EOF
+
+          xcrun --sdk iphoneos clang \
+            -arch armv7 \
+            -miphoneos-version-min=9.0 \
+            -isysroot "$SDK" \
+            -fobjc-arc \
+            -framework UIKit \
+            -framework Foundation \
+            probe.m \
+            -o probe
+
+          file probe
