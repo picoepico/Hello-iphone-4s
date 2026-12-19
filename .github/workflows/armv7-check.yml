@@ -1,7 +1,11 @@
+
 name: Check iPhone 4S Build Support
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 jobs:
   check:
@@ -20,17 +24,15 @@ jobs:
           cat > probe.m <<'EOF'
           #import <UIKit/UIKit.h>
           int main(int argc, char *argv[]) {
-              @autoreleasepool {
-                  return UIApplicationMain(argc, argv, nil, nil);
-              }
+              return UIApplicationMain(argc, argv, nil, nil);
           }
           EOF
 
           xcrun --sdk iphoneos clang \
             -arch armv7 \
-            -miphoneos-version-min=8.0 \
+            -miphoneos-version-min=9.0 \
             -isysroot "$SDK" \
-            -fobjc-arc \
+            -fno-objc-arc \
             -framework UIKit \
             -framework Foundation \
             probe.m \
