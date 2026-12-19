@@ -1,4 +1,3 @@
-
 name: Check iPhone 4S Build Support
 
 on:
@@ -29,7 +28,7 @@ jobs:
 
           xcrun --sdk iphoneos clang \
             -arch armv7 \
-            -miphoneos-version-min=9.0 \
+            -miphoneos-version-min=8.0 \
             -isysroot "$SDK" \
             -fobjc-arc \
             -framework UIKit \
